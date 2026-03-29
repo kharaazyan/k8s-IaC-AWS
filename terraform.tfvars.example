@@ -1,0 +1,33 @@
+# AWS Configuration
+aws_region     = "eu-central-1"
+aws_access_key = "your-access-key-here"
+aws_secret_key = "your-secret-key-here"
+
+# Network Configuration
+vpc_cidr        = "10.0.0.0/16"
+pub_subnet_cidr = "10.0.0.0/24"
+
+# Instance Configuration
+instance_type = "t3.medium"
+ami_id        = "ami-02003f9f0fde924ea"  # Ubuntu 22.04 LTS for eu-central-1
+key_pair_name = "your-key-pair-name"
+
+# Storage Configuration
+volume_size = 10
+volume_type = "gp3"
+
+# Security Group Configuration
+# WARNING: defaults allow access from anywhere — restrict in production!
+allowed_ssh_ips = [
+  "0.0.0.0/0"              # Development only
+  # "YOUR_OFFICE_IP/32",   # Production: your office IP
+  # "YOUR_VPN_IP/32"       # Production: your VPN IP
+]
+
+allowed_api_ips = [
+  "0.0.0.0/0"              # Development only
+  # "YOUR_ADMIN_IP/32"     # Production: admin IP only
+]
+
+# Environment
+environment = "development"
